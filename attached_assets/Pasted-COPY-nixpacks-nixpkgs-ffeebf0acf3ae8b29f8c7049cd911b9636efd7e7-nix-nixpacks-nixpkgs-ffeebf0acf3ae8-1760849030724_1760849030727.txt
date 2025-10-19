@@ -1,0 +1,85 @@
+COPY .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix
+121ms
+
+stage-0
+RUN nix-env -if .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix && nix-collect-garbage -d
+3m 8s
+61 store paths deleted, 559.40 MiB freed
+[Region: asia-southeast1]
+==============
+Using Nixpacks
+==============
+
+context: tbhx-tpkR
+╔══════════════════════════════ Nixpacks v1.38.0 ══════════════════════════════╗
+║ setup      │ nodejs_22, npm-9_x, openssl                                     ║
+║──────────────────────────────────────────────────────────────────────────────║
+║ install    │ npm ci                                                          ║
+║──────────────────────────────────────────────────────────────────────────────║
+║ build      │ npm install && npm run build                                    ║
+║──────────────────────────────────────────────────────────────────────────────║
+║ start      │ chmod +x scripts/start-production.sh && ./scripts/start-        ║
+║            │ production.sh                                                   ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+internal
+load build definition from Dockerfile
+0ms
+
+internal
+load metadata for ghcr.io/railwayapp/nixpacks:ubuntu-1745885067
+300ms
+
+internal
+load .dockerignore
+0ms
+
+internal
+load build context
+0ms
+
+stage-0
+COPY .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix cached
+0ms
+
+stage-0
+RUN nix-env -if .nixpacks/nixpkgs-ffeebf0acf3ae8b29f8c7049cd911b9636efd7e7.nix && nix-collect-garbage -d cached
+0ms
+
+stage-0
+COPY . /app/.
+1s
+
+stage-0
+RUN npm ci
+45s
+Run `npm audit` for details.
+
+stage-0
+COPY . /app/.
+2s
+
+stage-0
+RUN npm install && npm run build
+2m 50s
+INFO [2025-10-19 04:38:26.310 +0000] (Mastra CLI): To start the server, run: node --import=./.mastra/output/instrumentation.mjs .mastra/output/index.mjs
+
+stage-0
+RUN printf '\nPATH=/app/node_modules/.bin:$PATH' >> /root/.profile
+3s
+
+stage-0
+COPY . /app
+78ms
+
+exporting to docker image format
+1m 13s
+
+importing to docker
+30s
+
+auth
+sharing credentials for production-asia-southeast1-eqsg3a.railway-registry.com
+0ms
+ 
+Build timed out

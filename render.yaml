@@ -1,0 +1,39 @@
+services:
+  # Main Telegram Bot Service
+  - type: web
+    name: telegram-otp-bot
+    runtime: node
+    env: node
+    region: singapore  # Change to your preferred region
+    plan: starter  # Free tier
+    buildCommand: npm install && npm run build
+    startCommand: npx mastra start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: INNGEST_PORT
+        value: 3000
+      # Add these secrets in Render Dashboard
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false  # Set manually in Render Dashboard
+      - key: OPENAI_API_KEY
+        sync: false  # Set manually in Render Dashboard
+      - key: ENCRYPTION_KEY
+        sync: false  # Set manually in Render Dashboard
+      - key: DATABASE_URL
+        fromDatabase:
+          name: telegram-otp-db
+          property: connectionString
+      # APP_URL will be auto-generated after first deploy
+      # After deployment, update this manually or via environment variables
+      - key: APP_URL
+        sync: false  # Set this to your actual Render URL after first deploy
+
+databases:
+  # PostgreSQL Database
+  - name: telegram-otp-db
+    databaseName: telegram_otp
+    plan: starter  # Free tier (90 day expiry for free tier)

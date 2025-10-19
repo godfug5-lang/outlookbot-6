@@ -1,0 +1,103 @@
+.+.....+.........+
+.+............+...
++..+.......+...........
+...+.......+..+
+............+...+
+......+......+...
++.+......+...+
+...+..............
+.........+
+....+.....+.+...........+
+...+..........+.......
+.+...+.......+....
+...........
+..+.......+.....+.
+.........+.........+.........
+......+......+........+..
+.+............+
+.+..+..........
++..++++++
+-----
+Certificate request self-signature ok
+subject=CN=localhost
+waiting for server to shut down....2025-10-19 03:21:06.200 UTC [46] LOG:  received fast shutdown request
+2025-10-19 03:21:06.221 UTC [46] LOG:  aborting any active transactions
+2025-10-19 03:21:06.224 UTC [46] LOG:  background worker "logical replication launcher" (PID 52) exited with exit code 1
+2025-10-19 03:21:06.224 UTC [47] LOG:  shutting down
+2025-10-19 03:21:06.226 UTC [47] LOG:  checkpoint starting: shutdown immediate
+2025-10-19 03:21:06.481 UTC [47] LOG:  checkpoint complete: wrote 925 buffers (5.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.082 s, sync=0.144 s, total=0.258 s; sync files=301, longest=0.037 s, average=0.001 s; distance=4256 kB, estimate=4256 kB; lsn=0/1915960, redo lsn=0/1915960
+2025-10-19 03:21:06.488 UTC [46] LOG:  database system is shut down
+ done
+server stopped
+PostgreSQL init process complete; ready for start up.
+2025-10-19 03:21:06.544 UTC [3] LOG:  starting PostgreSQL 17.6 (Debian 17.6-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2025-10-19 03:21:06.544 UTC [3] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2025-10-19 03:21:06.544 UTC [3] LOG:  listening on IPv6 address "::", port 5432
+2025-10-19 03:21:06.548 UTC [3] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2025-10-19 03:21:06.562 UTC [78] LOG:  database system was shut down at 2025-10-19 03:21:06 UTC
+2025-10-19 03:21:06.575 UTC [3] LOG:  database system is ready to accept connections
+Starting Container
+   --log-level string, -l string  Set the log level.  One of: trace, debug, info, warn, error. (default: "info")
+   --help, -h                     show help
+   --version, -v                  print the version
+flag provided but not defined: -u
+🚀 Starting production services...
+📦 Starting Inngest server...
+npm warn config production Use `--omit=dev` instead.
+Incorrect Usage: flag provided but not defined: -u
+NAME:
+   inngest - Inngest CLI v1.11.5-129a88bb6                           
+                                                                     
+             The durable execution engine with built-in flow control.
+USAGE:
+   inngest [global options] [command [command options]]
+VERSION:
+   1.11.5-129a88bb6
+COMMANDS:
+   dev         Run the Inngest Dev Server for local development.
+   version     Shows the inngest CLI version (saving time, it's: 1.11.5-129a88bb6)
+   start       [Beta] Run Inngest as a single-node service.
+   debug, dbg  Debug commands
+   help, h     Shows a list of commands or help for one command
+GLOBAL OPTIONS:
+   --json                         Output logs as JSON.  Set to true if stdout is not a TTY. (default: false)
+   --verbose                      Enable verbose logging. (default: false)
+🤖 Starting Mastra server...
+npm warn config production Use `--omit=dev` instead.
+(node:59) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ Mastra API running on port http://0.0.0.0:8080/api
+2025-10-19 03:26:06.660 UTC [76] LOG:  checkpoint starting: time
+2025-10-19 03:26:11.095 UTC [76] LOG:  checkpoint complete: wrote 47 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.419 s, sync=0.007 s, total=4.436 s; sync files=12, longest=0.004 s, average=0.001 s; distance=270 kB, estimate=270 kB; lsn=0/19591D8, redo lsn=0/1959180
+Starting Container
+npm warn config production Use `--omit=dev` instead.
+🚀 Starting production services...
+📦 Starting Inngest server...
+Incorrect Usage: flag provided but not defined: -u
+NAME:
+VERSION:
+   inngest - Inngest CLI v1.11.5-129a88bb6                           
+                                                                     
+   1.11.5-129a88bb6
+             The durable execution engine with built-in flow control.
+USAGE:
+   inngest [global options] [command [command options]]
+COMMANDS:
+   dev         Run the Inngest Dev Server for local development.
+   version     Shows the inngest CLI version (saving time, it's: 1.11.5-129a88bb6)
+   start       [Beta] Run Inngest as a single-node service.
+   debug, dbg  Debug commands
+   --log-level string, -l string  Set the log level.  One of: trace, debug, info, warn, error. (default: "info")
+   --help, -h                     show help
+   help, h     Shows a list of commands or help for one command
+   --version, -v                  print the version
+flag provided but not defined: -u
+GLOBAL OPTIONS:
+   --json                         Output logs as JSON.  Set to true if stdout is not a TTY. (default: false)
+   --verbose                      Enable verbose logging. (default: false)
+🤖 Starting Mastra server...
+npm warn config production Use `--omit=dev` instead.
+(node:60) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ Mastra API running on port http://0.0.0.0:8080/api
+Stopping Container
